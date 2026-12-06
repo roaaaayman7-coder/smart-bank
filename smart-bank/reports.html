@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>التقارير والإحصائيات | Smart Bank</title>
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .reports-container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 50px auto;
+            color: white;
+        }
+
+        .reports-container h1 {
+            color: #6AE4FF;
+            margin-bottom: 20px;
+        }
+
+        .reports-intro {
+            color: #cbd5e1;
+            line-height: 2;
+            margin-bottom: 40px;
+        }
+
+        .reports-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 25px;
+        }
+
+        .report-card {
+            background: #142944;
+            border: 1px solid #294563;
+            border-radius: 18px;
+            padding: 30px;
+            line-height: 2;
+        }
+
+        .report-card h2 {
+            color: #6AE4FF;
+            font-size: 18px;
+            margin-bottom: 18px;
+        }
+
+        .report-value {
+            color: #f5c96b;
+            font-size: 27px;
+            font-weight: bold;
+        }
+
+        .report-details {
+            color: #cbd5e1;
+            margin-top: 10px;
+        }
+
+        .report-section {
+            background: #142944;
+            border: 1px solid #294563;
+            border-radius: 18px;
+            padding: 30px;
+            margin-top: 35px;
+        }
+
+        .report-section h2 {
+            color: #6AE4FF;
+            margin-bottom: 25px;
+        }
+
+        .report-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 18px 0;
+            border-bottom: 1px solid #294563;
+            line-height: 2;
+        }
+
+        .report-row:last-child {
+            border-bottom: none;
+        }
+
+        .report-row span:first-child {
+            color: #cbd5e1;
+        }
+
+        .report-row span:last-child {
+            color: #f5c96b;
+            font-weight: bold;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 35px;
+            color: #6AE4FF;
+            text-decoration: none;
+        }
+
+        .reports-note {
+            color: #9aadc2;
+            margin-top: 25px;
+            line-height: 2;
+        }
+
+        @media (max-width: 600px) {
+            .reports-container {
+                width: 92%;
+                margin: 30px auto;
+            }
+
+            .report-row {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="reports-container">
+
+        <h1>التقارير والإحصائيات</h1>
+
+        <p class="reports-intro">
+            تابع ملخص نشاطك المالي من خلال التقارير والإحصائيات.
+            يمكنك معرفة رصيدك وعدد عملياتك والمدفوعات التي قمت بها.
+        </p>
+
+        <section class="reports-grid">
+
+            <div class="report-card">
+                <h2>الرصيد الحالي</h2>
+                <div class="report-value" id="reportBalance">0</div>
+                <p class="report-details">جنيه مصري</p>
+            </div>
+
+            <div class="report-card">
+                <h2>إجمالي الإيداعات</h2>
+                <div class="report-value" id="reportDeposits">0</div>
+                <p class="report-details">جنيه مصري</p>
+            </div>
+
+            <div class="report-card">
+                <h2>إجمالي السحوبات</h2>
+                <div class="report-value" id="reportWithdrawals">0</div>
+                <p class="report-details">جنيه مصري</p>
+            </div>
+
+            <div class="report-card">
+                <h2>إجمالي المدفوعات</h2>
+                <div class="report-value" id="reportPayments">0</div>
+                <p class="report-details">جنيه مصري</p>
+            </div>
+
+            <div class="report-card">
+                <h2>عدد العمليات المصرفية</h2>
+                <div class="report-value" id="reportTransactions">0</div>
+                <p class="report-details">عملية</p>
+            </div>
+
+            <div class="report-card">
+                <h2>إجمالي المدخرات</h2>
+                <div class="report-value" id="reportSavings">0</div>
+                <p class="report-details">جنيه مصري</p>
+            </div>
+
+        </section>
+
+        <section class="report-section">
+
+            <h2>ملخص النشاط المالي</h2>
+
+            <div class="report-row">
+                <span>عدد عمليات الإيداع</span>
+                <span id="depositCount">0</span>
+            </div>
+
+            <div class="report-row">
+                <span>عدد عمليات السحب</span>
+                <span id="withdrawCount">0</span>
+            </div>
+
+            <div class="report-row">
+                <span>عدد عمليات التحويل</span>
+                <span id="transferCount">0</span>
+            </div>
+
+            <div class="report-row">
+                <span>عدد عمليات دفع الفواتير</span>
+                <span id="paymentCount">0</span>
+            </div>
+
+        </section>
+
+        <a href="dashboard.html" class="back-link">
+            العودة إلى لوحة التحكم
+        </a>
+
+        <p class="reports-note">
+            ملاحظة: هذه التقارير تعتمد على البيانات التجريبية المحفوظة
+            داخل المتصفح، وقد تختلف عن التقارير المصرفية الفعلية.
+        </p>
+
+    </main>
+
+    <script src="js/app.js"></script>
+
+</body>
+</html>

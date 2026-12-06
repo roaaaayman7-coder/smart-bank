@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سمارت بنك | حاسبة الزكاة</title>
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        body {
+            direction: rtl;
+            text-align: right;
+        }
+
+        .zakat-container {
+            max-width: 850px;
+            margin: 40px auto;
+        }
+
+        .zakat-card {
+            background: #10243d;
+            border: 1px solid rgba(106,228,255,.25);
+            border-radius: 20px;
+            padding: 35px;
+        }
+
+        .zakat-card h2 {
+            color: #6ae4ff;
+            margin-bottom: 20px;
+        }
+
+        .zakat-card input {
+            width: 100%;
+            padding: 15px;
+            margin: 15px 0;
+            border: 1px solid #36516e;
+            border-radius: 9px;
+            background: #09182b;
+            color: white;
+            font-size: 17px;
+        }
+
+        .zakat-card button {
+            width: 100%;
+            padding: 15px;
+            margin-top: 15px;
+            border: none;
+            border-radius: 9px;
+            background: #6ae4ff;
+            color: #09182b;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .zakat-result {
+            margin-top: 25px;
+            padding: 25px;
+            background: #09182b;
+            border-radius: 12px;
+            border: 1px solid #6ae4ff;
+            text-align: center;
+        }
+
+        .zakat-result h2 {
+            color: #6ae4ff;
+            font-size: 28px;
+        }
+
+        .zakat-result p {
+            margin-top: 10px;
+        }
+
+        .zakat-note {
+            margin-top: 25px;
+            line-height: 2;
+            color: #c5d5e8;
+        }
+
+        @keyframes zakatFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+        /* تنسيق المسافات ومحاذاة الكلام */
+
+.zakat-container {
+    text-align: right;
+    padding-top: 25px;
+}
+
+.zakat-container > h1 {
+    margin-bottom: 25px;
+    line-height: 1.8;
+}
+
+.zakat-container > p {
+    margin-bottom: 40px;
+    line-height: 2;
+    font-size: 17px;
+}
+
+.zakat-card {
+    text-align: right;
+    padding: 40px;
+}
+
+.zakat-card h2 {
+    margin-bottom: 30px;
+    line-height: 1.8;
+}
+
+.zakat-card label {
+    display: block;
+    margin-bottom: 18px;
+    line-height: 2;
+    font-size: 17px;
+}
+
+.zakat-card input {
+    margin-bottom: 25px;
+    line-height: 1.8;
+}
+
+.zakat-note {
+    margin-top: 45px;
+    line-height: 2.5;
+}
+
+.zakat-note h3 {
+    margin-bottom: 20px;
+}
+
+.zakat-note p {
+    margin-top: 15px;
+    line-height: 2.5;
+}
+    </style>
+</head>
+
+<body class="dashboard-body">
+
+    <header class="dash-navbar">
+        <h2>✦ سمارت بنك</h2>
+        <a href="dashboard.html" class="back-link">العودة للوحة التحكم</a>
+    </header>
+
+    <main class="dashboard-container zakat-container">
+
+        <h1>حاسبة الزكاة</h1>
+        <p>احسب قيمة الزكاة على الأموال باستخدام النسبة المعروفة 2.5% عند تحقق شروط وجوبها.</p>
+
+        <section class="zakat-card">
+
+            <h2>💰 حساب زكاة المال</h2>
+
+            <label for="zakatAmount">قيمة الأموال بالجنيه المصري:</label>
+
+            <input
+                type="number"
+                id="zakatAmount"
+                placeholder="أدخل إجمالي قيمة الأموال"
+                min="0"
+            >
+
+            <button type="button" id="calculateZakat">
+                احسب الزكاة
+            </button>
+
+            <div class="zakat-result" id="zakatResult" style="display:none;">
+                <p>قيمة الزكاة المحسوبة:</p>
+                <h2 id="zakatValue">0 جنيه</h2>
+                <p>النسبة المستخدمة: 2.5%</p>
+            </div>
+
+        </section>
+
+        <div class="zakat-note">
+            <h3>معلومات مهمة</h3>
+            <p>
+                زكاة المال تكون 2.5% عند بلوغ المال النصاب
+                ومرور حول قمري كامل عليه مع تحقق شروط الوجوب.
+                هذه الحاسبة تقديرية، ولا تحدد وحدها وجوب الزكاة.
+            </p>
+        </div>
+
+    </main>
+
+    <script>
+        document.getElementById("calculateZakat").addEventListener("click", function () {
+
+            const amount = Number(
+                document.getElementById("zakatAmount").value
+            );
+
+            const result = document.getElementById("zakatResult");
+            const value = document.getElementById("zakatValue");
+
+            if (!Number.isFinite(amount) || amount <= 0) {
+                alert("من فضلك أدخل قيمة صحيحة");
+                result.style.display = "none";
+                return;
+            }
+
+            const zakat = amount * 0.025;
+
+            value.textContent =
+                zakat.toLocaleString("en-US") + " جنيه";
+
+            result.style.display = "block";
+        });
+    </script>
+
+</body>
+</html>

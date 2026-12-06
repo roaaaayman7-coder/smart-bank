@@ -1,0 +1,7 @@
+Deposit | Amount: 200 EGP | Balance: 3800 EGP
+Deposit | Amount: 100 EGP | Balance: 3900 EGP
+Deposit | Amount: 100 EGP | Balance: 4000 EGP | Date: 2026-12-06 14:22:16
+Deposit | Amount: 500 EGP | Balance: 4500 EGP | Date: 2026-12-06 14:37:14
+Withdrawal | Amount: 500 EGP | Balance: 4000 EGP | Date: 2026-12-06 14:37:46
+Transfer | Amount: 1000 EGP | Balance: 3000 EGP | Receiver: 123456 | Date: 2026-12-06 14:37:58
+Withdrawal | Amount: 500 EGP | Balance: 2500 EGP | Date: 2026-12-06 14:38:13

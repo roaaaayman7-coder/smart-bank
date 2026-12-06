@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سمارت بنك | العمليات المصرفية</title>
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        body {
+            direction: rtl;
+            text-align: right;
+        }
+
+        .transactions-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+            margin-top: 35px;
+        }
+
+        .transaction-card {
+            background: #10243d;
+            border: 1px solid rgba(106,228,255,.25);
+            border-radius: 18px;
+            padding: 28px;
+            animation: floatCard 3s ease-in-out infinite;
+        }
+
+        .transaction-card:nth-child(2) {
+            animation-delay: .4s;
+        }
+
+        .transaction-card:nth-child(3) {
+            animation-delay: .8s;
+        }
+
+        .transaction-card h2 {
+            color: #6ae4ff;
+            margin-bottom: 15px;
+        }
+
+        .transaction-icon {
+            font-size: 38px;
+            margin-bottom: 15px;
+        }
+
+        .transaction-card input {
+            width: 100%;
+            padding: 14px;
+            margin: 12px 0;
+            border: 1px solid #36516e;
+            border-radius: 8px;
+            background: #09182b;
+            color: white;
+            font-size: 15px;
+        }
+
+        .transaction-card button {
+            width: 100%;
+            padding: 14px;
+            background: #6ae4ff;
+            color: #09182b;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+            font-size: 16px;
+        }
+
+        .transaction-message {
+            margin-top: 12px;
+            min-height: 25px;
+        }
+
+        .history-section {
+            width: 100%;
+            margin-top: 35px;
+            padding: 30px;
+            background: #10243d;
+            border: 1px solid rgba(106,228,255,.25);
+            border-radius: 18px;
+            overflow-x: auto;
+        }
+
+        .history-section h2 {
+            color: #6ae4ff;
+            font-size: 25px;
+            margin-bottom: 12px;
+        }
+
+        .history-table {
+            width: 100%;
+            min-width: 650px;
+            border-collapse: collapse;
+            margin-top: 25px;
+            font-size: 17px;
+        }
+
+        .history-table th {
+            color: #6ae4ff;
+            background: #09182b;
+            padding: 20px 15px;
+            text-align: right;
+            white-space: nowrap;
+        }
+
+        .history-table td {
+            color: white;
+            padding: 20px 15px;
+            border-bottom: 1px solid #36516e;
+            text-align: right;
+        }
+
+        .history-table tbody tr:hover {
+            background: rgba(106,228,255,.07);
+        }
+
+        .account-balance-box {
+            margin-top: 30px;
+            padding: 25px;
+            background: #10243d;
+            border-radius: 18px;
+            border: 1px solid rgba(106,228,255,.25);
+            animation: floatCard 3s ease-in-out infinite;
+        }
+
+        @keyframes floatCard {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        @media(max-width: 850px) {
+            .transactions-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media(max-width: 600px) {
+            .transactions-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .history-section {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body class="dashboard-body">
+
+<header class="dash-navbar">
+    <h2>✦ سمارت بنك</h2>
+    <a href="dashboard.html" class="back-link">العودة للوحة التحكم</a>
+</header>
+
+<main class="dashboard-container">
+
+    <h1>العمليات المصرفية</h1>
+    <p>إدارة جميع العمليات المصرفية الخاصة بحسابك التجريبي.</p>
+
+    <div class="transactions-grid">
+
+        <section class="transaction-card">
+            <div class="transaction-icon">💰</div>
+            <h2>إيداع الأموال</h2>
+            <p>إضافة مبلغ إلى رصيد حسابك.</p>
+
+            <input type="number" id="depositAmount"
+                   placeholder="أدخل مبلغ الإيداع" min="1">
+
+            <button type="button" id="depositBtn">تأكيد الإيداع</button>
+            <p class="transaction-message" id="depositMessage"></p>
+        </section>
+
+        <section class="transaction-card">
+            <div class="transaction-icon">💳</div>
+            <h2>سحب الأموال</h2>
+            <p>سحب مبلغ من رصيد حسابك.</p>
+
+            <input type="number" id="withdrawAmount"
+                   placeholder="أدخل مبلغ السحب" min="1">
+
+            <button type="button" id="withdrawBtn">تأكيد السحب</button>
+            <p class="transaction-message" id="withdrawMessage"></p>
+        </section>
+
+        <section class="transaction-card">
+            <div class="transaction-icon">🔄</div>
+            <h2>تحويل الأموال</h2>
+            <p>تحويل مبلغ إلى حساب آخر تجريبي.</p>
+
+            <input type="text" id="receiverAccount"
+                   placeholder="رقم حساب المستلم">
+
+            <input type="number" id="transferAmount"
+                   placeholder="أدخل مبلغ التحويل" min="1">
+
+            <button type="button" id="transferBtn">تأكيد التحويل</button>
+            <p class="transaction-message" id="transferMessage"></p>
+        </section>
+
+    </div>
+
+    <section class="account-balance-box">
+        <h2>الرصيد الحالي</h2>
+        <div class="balance-section">
+            <h1 id="transactionBalance">10,000 جنيه</h1>
+            <p>الرصيد التجريبي المتاح</p>
+        </div>
+    </section>
+
+    <section class="history-section">
+
+        <h2>سجل العمليات المصرفية</h2>
+        <p>تفاصيل جميع عمليات الإيداع والسحب والتحويل.</p>
+
+        <table class="history-table">
+            <thead>
+                <tr>
+                    <th>نوع العملية</th>
+                    <th>المبلغ</th>
+                    <th>التاريخ والوقت</th>
+                    <th>حالة العملية</th>
+                </tr>
+            </thead>
+
+            <tbody id="transactionHistory">
+                <tr>
+                    <td colspan="4" style="text-align:center;">
+                        جاري تحميل العمليات...
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+    </section>
+
+</main>
+
+<script src="js/app.js"></script>
+
+<script>
+async function loadCppHistory() {
+
+    const historyBody = document.getElementById("transactionHistory");
+
+    try {
+        const response = await fetch("http://127.0.0.1:8080/history");
+
+        if (!response.ok) {
+            throw new Error("Server response error");
+        }
+
+        const data = await response.json();
+
+        historyBody.innerHTML = "";
+
+        if (!data.history || data.history.length === 0) {
+            historyBody.innerHTML = `
+                <tr>
+                    <td colspan="4" style="text-align:center;">
+                        لا توجد عمليات حتى الآن
+                    </td>
+                </tr>
+            `;
+            return;
+        }
+
+        data.history.slice().reverse().forEach(item => {
+
+            const parts = item.split(" | ");
+
+            const type = parts[0] || "عملية";
+
+            const amount = parts[1]
+                ? parts[1].replace("Amount: ", "")
+                : "غير محدد";
+
+            const date = parts[3]
+                ? parts[3].replace("Date: ", "")
+                : "عملية قديمة";
+
+            const row = document.createElement("tr");
+
+            [type, amount, date, "ناجحة"].forEach(value => {
+
+                const cell = document.createElement("td");
+
+                cell.textContent = value;
+
+                row.appendChild(cell);
+            });
+
+            historyBody.appendChild(row);
+        });
+
+    } catch (error) {
+
+        console.error("History loading error:", error);
+
+        historyBody.innerHTML = `
+            <tr>
+                <td colspan="4" style="text-align:center;">
+                    تعذر تحميل سجل العمليات
+                </td>
+            </tr>
+        `;
+    }
+}
+
+document.addEventListener("DOMContentLoaded", loadCppHistory);
+</script>
+
+</body>
+</html>

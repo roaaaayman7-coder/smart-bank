@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>البطاقة البنكية | Smart Bank</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .card-container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 50px auto;
+            color: white;
+        }
+
+        .card-container h1 {
+            color: #6AE4FF;
+            margin-bottom: 20px;
+        }
+
+        .card-intro {
+            color: #cbd5e1;
+            line-height: 2;
+            margin-bottom: 40px;
+        }
+
+        .bank-card {
+            width: 100%;
+            max-width: 480px;
+            min-height: 260px;
+            margin: 0 auto 45px;
+            padding: 30px;
+            border-radius: 22px;
+            background: linear-gradient(135deg, #0a1a2f, #263b60, #142944);
+            border: 1px solid #6AE4FF;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .bank-card::before {
+            content: "";
+            position: absolute;
+            width: 220px;
+            height: 220px;
+            border: 1px solid rgba(106, 228, 255, 0.2);
+            border-radius: 50%;
+            left: -70px;
+            top: 80px;
+        }
+
+        .bank-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+        }
+
+        .bank-card-header h2 {
+            color: #6AE4FF;
+            font-size: 23px;
+        }
+
+        .card-chip {
+            width: 45px;
+            height: 35px;
+            background: linear-gradient(135deg, #f5c96b, #d9a441);
+            border-radius: 7px;
+        }
+
+        .card-number {
+            font-size: 22px;
+            letter-spacing: 3px;
+            margin-top: 45px;
+            margin-bottom: 30px;
+            direction: ltr;
+            text-align: right;
+            position: relative;
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            gap: 15px;
+        }
+
+        .card-footer small {
+            color: #9aadc2;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .card-footer strong {
+            color: white;
+        }
+
+        .card-details {
+            background: #142944;
+            border: 1px solid #294563;
+            border-radius: 18px;
+            padding: 30px;
+            line-height: 2.5;
+        }
+
+        .card-details h2 {
+            color: #6AE4FF;
+            margin-bottom: 20px;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 12px 0;
+            border-bottom: 1px solid #294563;
+        }
+
+        .detail-row:last-child {
+            border-bottom: none;
+        }
+
+        .detail-row span:first-child {
+            color: #cbd5e1;
+        }
+
+        .detail-row span:last-child {
+            color: #f5c96b;
+            text-align: left;
+        }
+
+        .card-status {
+            margin-top: 30px;
+            text-align: center;
+            background: #142944;
+            border: 1px solid #294563;
+            border-radius: 18px;
+            padding: 25px;
+        }
+
+        .card-status h2 {
+            color: #6AE4FF;
+            margin-bottom: 15px;
+        }
+
+        #cardStatus {
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        #toggleCardBtn {
+            background: #6AE4FF;
+            color: #0a1a2f;
+            border: none;
+            padding: 13px 28px;
+            border-radius: 9px;
+            font-weight: bold;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        #toggleCardBtn:hover {
+            background: #8beaff;
+        }
+
+        .card-note {
+            color: #9aadc2;
+            line-height: 2;
+            margin-top: 25px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 30px;
+            color: #6AE4FF;
+            text-decoration: none;
+        }
+
+        @media (max-width: 550px) {
+            .card-container {
+                width: 92%;
+                margin: 30px auto;
+            }
+
+            .bank-card {
+                padding: 22px;
+                min-height: 235px;
+            }
+
+            .card-number {
+                font-size: 17px;
+                letter-spacing: 2px;
+            }
+
+            .bank-card-header h2 {
+                font-size: 19px;
+            }
+
+            .card-footer {
+                font-size: 13px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <main class="card-container">
+
+        <h1>البطاقة البنكية</h1>
+
+        <p class="card-intro">
+            تعرف على تفاصيل بطاقتك الافتراضية وتحكم في حالتها
+            من خلال صفحة البطاقة البنكية في Smart Bank.
+        </p>
+
+        <section class="bank-card">
+
+            <div class="bank-card-header">
+                <h2>✦ Smart Bank</h2>
+                <div class="card-chip"></div>
+            </div>
+
+            <div class="card-number">
+                0000 0000 0000 1234
+            </div>
+
+            <div class="card-footer">
+
+                <div>
+                    <small>اسم حامل البطاقة</small>
+                    <strong>ADMIN USER</strong>
+                </div>
+
+                <div>
+                    <small>النوع</small>
+                    <strong>VIRTUAL CARD</strong>
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="card-details">
+
+            <h2>معلومات البطاقة</h2>
+
+            <div class="detail-row">
+                <span>رقم البطاقة التجريبي</span>
+                <span>**** **** **** 1234</span>
+            </div>
+
+            <div class="detail-row">
+                <span>اسم البطاقة</span>
+                <span>Smart Bank Card</span>
+            </div>
+
+            <div class="detail-row">
+                <span>نوع البطاقة</span>
+                <span>بطاقة افتراضية</span>
+            </div>
+
+            <div class="detail-row">
+                <span>العملة</span>
+                <span>الجنيه المصري</span>
+            </div>
+
+        </section>
+
+        <section class="card-status">
+
+            <h2>حالة البطاقة</h2>
+
+            <p id="cardStatus">البطاقة مفعلة</p>
+
+            <button id="toggleCardBtn">
+                إيقاف البطاقة
+            </button>
+
+        </section>
+
+        <a href="dashboard.html" class="back-link">
+            العودة إلى لوحة التحكم
+        </a>
+
+        <p class="card-note">
+            ملاحظة: هذه بطاقة افتراضية لأغراض المشروع التعليمي فقط،
+            ولا تحتوي على بيانات دفع حقيقية ولا يمكن استخدامها في الشراء.
+        </p>
+
+    </main>
+
+    <script src="js/app.js"></script>
+
+</body>
+</html>

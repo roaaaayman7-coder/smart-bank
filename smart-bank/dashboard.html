@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Bank | لوحة التحكم</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #0a1a2f;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        .dash-navbar {
+            background: #10243d;
+            padding: 18px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            border-bottom: 1px solid #263c56;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            color: #6ae4ff;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            position: relative;
+        }
+
+        .logout-btn {
+            background: #ff5b70;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .notification-btn {
+            position: relative;
+            background: #1b3553;
+            border: 1px solid #6ae4ff;
+            color: white;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        #notificationCount {
+            position: absolute;
+            top: -6px;
+            right: -6px;
+            background: #ff5b70;
+            color: white;
+            border-radius: 50%;
+            min-width: 19px;
+            height: 19px;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            padding: 2px;
+        }
+
+        .notification-panel {
+            display: none;
+            position: absolute;
+            top: 55px;
+            left: 0;
+            width: 320px;
+            max-width: 85vw;
+            max-height: 380px;
+            overflow-y: auto;
+            background: #10243d;
+            border: 1px solid #6ae4ff;
+            border-radius: 12px;
+            padding: 15px;
+            z-index: 1000;
+            box-shadow: 0 8px 25px #0005;
+        }
+
+        .notification-panel.show {
+            display: block;
+        }
+
+        .notification-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .notification-header h3 {
+            margin: 0;
+            font-size: 17px;
+            color: #6ae4ff;
+        }
+
+        #clearNotificationsBtn {
+            background: #ff5b70;
+            color: white;
+            border: none;
+            padding: 7px 10px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .notification-item {
+            background: #1b3553;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 9px;
+            font-size: 13px;
+        }
+
+        .notification-date {
+            display: block;
+            color: #a9bfd3;
+            font-size: 11px;
+            margin-top: 7px;
+        }
+
+        .empty-notifications {
+            text-align: center;
+            color: #a9bfd3;
+            padding: 15px 5px;
+        }
+
+        .dashboard-container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 35px auto;
+        }
+
+        .welcome {
+            margin-bottom: 25px;
+        }
+
+        .welcome h1 {
+            color: #6ae4ff;
+            margin-bottom: 8px;
+        }
+
+        .welcome p {
+            color: #b5c8da;
+        }
+
+        .balance-card {
+            background: linear-gradient(135deg, #173c5b, #142944);
+            border: 1px solid #6ae4ff55;
+            border-radius: 16px;
+            padding: 28px;
+            margin-bottom: 30px;
+        }
+
+        .balance-card p {
+            color: #b5c8da;
+            margin: 0 0 12px;
+        }
+
+        .balance-card h2 {
+            color: #6ae4ff;
+            font-size: 32px;
+            margin: 0;
+        }
+
+        .services-title {
+            color: #6ae4ff;
+            margin-bottom: 20px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 18px;
+        }
+
+        .service-card {
+            display: block;
+            text-decoration: none;
+            color: white;
+            background: #10243d;
+            border: 1px solid #263c56;
+            border-radius: 13px;
+            padding: 24px 18px;
+            transition: 0.25s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-4px);
+            border-color: #6ae4ff;
+            background: #142d49;
+        }
+
+        .service-icon {
+            font-size: 30px;
+            margin-bottom: 13px;
+        }
+
+        .service-card h3 {
+            color: #6ae4ff;
+            margin: 0 0 8px;
+        }
+
+        .service-card p {
+            color: #b5c8da;
+            font-size: 13px;
+            margin: 0;
+        }
+
+        footer {
+            text-align: center;
+            color: #8fa7bd;
+            padding: 30px 10px;
+            margin-top: 35px;
+        }
+
+        @media (max-width: 500px) {
+            .dash-navbar {
+                padding: 15px;
+            }
+
+            .dashboard-container {
+                width: 92%;
+            }
+
+            .balance-card h2 {
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="dash-navbar">
+
+        <div class="logo">
+            ✦ Smart Bank
+        </div>
+
+        <div class="header-actions">
+
+            <button class="notification-btn"
+                    id="notificationBtn"
+                    type="button"
+                    aria-label="الإشعارات">
+                🔔
+                <span id="notificationCount">0</span>
+            </button>
+
+            <div class="notification-panel" id="notificationPanel">
+
+                <div class="notification-header">
+                    <h3>🔔 الإشعارات</h3>
+
+                    <button id="clearNotificationsBtn" type="button">
+                        مسح الكل
+                    </button>
+                </div>
+
+                <div id="notificationList">
+                    <p class="empty-notifications">
+                        لا توجد إشعارات حتى الآن
+                    </p>
+                </div>
+
+            </div>
+
+            <button class="logout-btn" id="logoutBtn" type="button">
+                تسجيل الخروج
+            </button>
+
+        </div>
+
+    </header>
+
+    <main class="dashboard-container">
+
+        <section class="welcome">
+            <h1>مرحبًا بك في Smart Bank</h1>
+            <p>إدارة حسابك وخدماتك المالية التجريبية من مكان واحد.</p>
+        </section>
+
+        <section class="balance-card">
+            <p>الرصيد الحالي</p>
+            <h2 id="balance">10,000 جنيه</h2>
+        </section>
+
+        <h2 class="services-title">الخدمات المصرفية</h2>
+
+        <section class="services-grid">
+
+            <a href="account.html" class="service-card">
+                <div class="service-icon">👤</div>
+                <h3>حسابي</h3>
+                <p>عرض معلومات الحساب والرصيد.</p>
+            </a>
+
+            <a href="transactions.html" class="service-card">
+                <div class="service-icon">💸</div>
+                <h3>العمليات المصرفية</h3>
+                <p>الإيداع والسحب والتحويل.</p>
+            </a>
+
+            <a href="zakat.html" class="service-card">
+                <div class="service-icon">🌙</div>
+                <h3>حاسبة الزكاة</h3>
+                <p>حساب قيمة الزكاة بشكل تجريبي.</p>
+            </a>
+
+            <a href="savings.html" class="service-card">
+                <div class="service-icon">💰</div>
+                <h3>الادخار</h3>
+                <p>متابعة رصيد المدخرات.</p>
+            </a>
+
+            <a href="rewards.html" class="service-card">
+                <div class="service-icon">🎁</div>
+                <h3>المكافآت</h3>
+                <p>عرض النقاط واستبدال المكافآت.</p>
+            </a>
+
+            <a href="payments.html" class="service-card">
+                <div class="service-icon">🧾</div>
+                <h3>دفع الفواتير</h3>
+                <p>إدارة مدفوعات الفواتير التجريبية.</p>
+            </a>
+
+            <a href="reports.html" class="service-card">
+                <div class="service-icon">📊</div>
+                <h3>التقارير</h3>
+                <p>متابعة العمليات والإحصائيات.</p>
+            </a>
+
+            <a href="card.html" class="service-card">
+                <div class="service-icon">💳</div>
+                <h3>البطاقة الافتراضية</h3>
+                <p>عرض حالة البطاقة التجريبية.</p>
+            </a>
+
+        </section>
+
+    </main>
+
+    <footer>
+        Smart Bank © 2026 — Educational Demo Project
+    </footer>
+
+    <script src="js/app.js"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const notificationBtn =
+                document.getElementById("notificationBtn");
+
+            const notificationPanel =
+                document.getElementById("notificationPanel");
+
+            const clearBtn =
+                document.getElementById("clearNotificationsBtn");
+
+            if (notificationBtn && notificationPanel) {
+                notificationBtn.addEventListener("click", function () {
+                    notificationPanel.classList.toggle("show");
+                });
+
+                document.addEventListener("click", function (e) {
+                    if (
+                        !notificationPanel.contains(e.target) &&
+                        !notificationBtn.contains(e.target)
+                    ) {
+                        notificationPanel.classList.remove("show");
+                    }
+                });
+            }
+
+            if (clearBtn) {
+                clearBtn.addEventListener("click", function () {
+
+                    const notifications =
+                        JSON.parse(
+                            localStorage.getItem("smartBankNotifications") || "[]"
+                        );
+
+                    if (notifications.length === 0) return;
+
+                    if (confirm("هل تريد مسح جميع الإشعارات؟")) {
+
+                        localStorage.setItem(
+                            "smartBankNotifications",
+                            JSON.stringify([])
+                        );
+
+                        const list =
+                            document.getElementById("notificationList");
+
+                        const count =
+                            document.getElementById("notificationCount");
+
+                        if (list) {
+                            list.innerHTML =
+                                '<p class="empty-notifications">لا توجد إشعارات حتى الآن</p>';
+                        }
+
+                        if (count) {
+                            count.textContent = "0";
+                            count.style.display = "none";
+                        }
+                    }
+                });
+            }
+
+        });
+    </script>
+    <script src="js/cpp.connection.js"></script>
+
+</body>
+</html>

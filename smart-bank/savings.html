@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الادخار | Smart Bank</title>
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .savings-container {
+            width: 90%;
+            max-width: 1150px;
+            margin: 50px auto;
+            color: white;
+        }
+
+        .savings-container h1 {
+            color: #6AE4FF;
+            margin-bottom: 20px;
+        }
+
+        .savings-intro {
+            line-height: 2;
+            margin-bottom: 40px;
+            color: #cbd5e1;
+        }
+
+        .savings-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .savings-card {
+            background: #142944;
+            border: 1px solid #294563;
+            border-radius: 18px;
+            padding: 30px;
+            line-height: 2;
+        }
+
+        .savings-card h2 {
+            color: #6AE4FF;
+            margin-bottom: 15px;
+        }
+
+        .savings-card p {
+            color: #d5dfeb;
+            margin-bottom: 12px;
+        }
+
+        .savings-form {
+            background: #142944;
+            border: 1px solid #294563;
+            border-radius: 18px;
+            padding: 35px;
+            max-width: 650px;
+        }
+
+        .savings-form h2 {
+            color: #6AE4FF;
+            margin-bottom: 25px;
+        }
+
+        .savings-form label {
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        .savings-form input {
+            width: 100%;
+            padding: 14px;
+            margin-bottom: 25px;
+            border: 1px solid #46617e;
+            border-radius: 9px;
+            background: #0a1a2f;
+            color: white;
+            font-size: 16px;
+        }
+
+        .savings-form button {
+            background: #6AE4FF;
+            color: #0a1a2f;
+            border: none;
+            padding: 13px 28px;
+            border-radius: 9px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .savings-form button:hover {
+            background: #8beaff;
+        }
+
+        #savingsMessage {
+            margin-top: 20px;
+            line-height: 2;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 30px;
+            color: #6AE4FF;
+            text-decoration: none;
+        }
+
+        @media (max-width: 600px) {
+            .savings-container {
+                width: 92%;
+                margin: 30px auto;
+            }
+
+            .savings-form {
+                padding: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="savings-container">
+
+        <h1>الادخار والتوفير</h1>
+
+        <p class="savings-intro">
+            خطط لمستقبلك المالي وابدأ في تحقيق أهدافك من خلال متابعة مدخراتك.
+            يمكنك إضافة مبلغ إلى رصيد الادخار التجريبي ومتابعة إجمالي ما وفرته.
+        </p>
+
+        <section class="savings-grid">
+
+            <div class="savings-card">
+                <h2>إجمالي المدخرات</h2>
+                <p id="savingsBalance">0 جنيه</p>
+            </div>
+
+            <div class="savings-card">
+                <h2>هدف الادخار</h2>
+                <p>حدد هدفًا يساعدك على تنظيم مدخراتك.</p>
+            </div>
+
+            <div class="savings-card">
+                <h2>نصيحة ادخارية</h2>
+                <p>خصص جزءًا ثابتًا من مصروفك للادخار بانتظام.</p>
+            </div>
+
+        </section>
+
+        <section class="savings-form">
+
+            <h2>إضافة مبلغ للادخار</h2>
+
+            <label for="savingAmount">المبلغ بالجنيه المصري</label>
+
+            <input
+                type="number"
+                id="savingAmount"
+                placeholder="أدخل المبلغ"
+                min="1"
+            >
+
+            <button id="saveMoneyBtn">إضافة للمدخرات</button>
+
+            <p id="savingsMessage"></p>
+
+        </section>
+
+        <a href="dashboard.html" class="back-link">
+            العودة إلى لوحة التحكم
+        </a>
+
+        <p style="color:#9aadc2; margin-top:25px; line-height:2;">
+            ملاحظة: هذه صفحة تعليمية تجريبية، ويتم حفظ بيانات الادخار على نفس المتصفح فقط.
+        </p>
+
+    </main>
+
+    <script src="js/app.js"></script>
+
+</body>
+</html>

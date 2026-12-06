@@ -1,0 +1,632 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #071426;
+    color: white;
+    min-height: 100vh;
+}
+
+/* NAVBAR */
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 7%;
+    border-bottom: 1px solid #ffffff15;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #55d9ed;
+    letter-spacing: 2px;
+}
+
+.nav-buttons {
+    display: flex;
+    gap: 15px;
+}
+
+.nav-buttons a {
+    text-decoration: none;
+    padding: 12px 23px;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+.login-btn {
+    color: white;
+    border: 1px solid #55d9ed;
+}
+
+.register-btn {
+    background: #55d9ed;
+    color: #071426;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 80vh;
+    padding: 60px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 50px;
+    overflow: hidden;
+}
+
+.hero-content {
+    max-width: 550px;
+}
+
+.tag {
+    color: #55d9ed;
+    letter-spacing: 3px;
+    font-size: 13px;
+}
+
+.hero h1 {
+    font-size: 55px;
+    line-height: 1.5;
+    margin: 20px 0;
+}
+
+.hero h1 span {
+    color: #55d9ed;
+}
+
+.hero-content p {
+    color: #a9b8ca;
+    line-height: 2.2;
+    font-size: 17px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+}
+
+.primary-btn,
+.secondary-btn {
+    text-decoration: none;
+    padding: 15px 25px;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+.primary-btn {
+    background: #55d9ed;
+    color: #071426;
+}
+
+.secondary-btn {
+    border: 1px solid #55d9ed;
+    color: white;
+}
+
+.features {
+    display: flex;
+    gap: 40px;
+    margin-top: 50px;
+}
+
+.features div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.features strong {
+    color: #55d9ed;
+    font-size: 22px;
+}
+
+.features span {
+    color: #8fa1b8;
+    font-size: 13px;
+}
+
+/* ANIMATED BANK CARD */
+
+.card-scene {
+    position: relative;
+    width: 400px;
+    height: 350px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    perspective: 1000px;
+}
+
+.bank-card {
+    width: 340px;
+    height: 215px;
+    padding: 25px;
+    border-radius: 20px;
+    background: linear-gradient(
+        135deg,
+        #14516b,
+        #102c4e,
+        #09182e
+    );
+
+    border: 1px solid #55d9ed80;
+
+    box-shadow: 0 20px 60px #0008,
+                0 0 35px #55d9ed20;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    animation: floating 4s ease-in-out infinite,
+               rotating 7s ease-in-out infinite;
+
+    z-index: 2;
+}
+
+.card-top,
+.card-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.card-top span:first-child {
+    color: #55d9ed;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.chip {
+    font-size: 30px;
+    color: #d6bd7b;
+}
+
+.card-symbol {
+    font-size: 35px;
+    color: #d6bd7b;
+}
+
+.card-number {
+    font-size: 17px;
+    letter-spacing: 2px;
+}
+
+.card-bottom small {
+    display: block;
+    color: #8fa1b8;
+    font-size: 9px;
+    margin-bottom: 6px;
+}
+
+.card-bottom strong {
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.visa {
+    font-size: 20px;
+    font-weight: bold;
+    color: #55d9ed;
+    font-style: italic;
+}
+
+@keyframes floating {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-22px);
+    }
+}
+
+@keyframes rotating {
+    0%, 100% {
+        rotate: -4deg;
+    }
+
+    50% {
+        rotate: 4deg;
+    }
+}
+
+/* DECORATION */
+
+.floating-circle {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(2px);
+}
+
+.circle-one {
+    width: 180px;
+    height: 180px;
+    background: #087f9b25;
+    top: 20px;
+    right: 0;
+}
+
+.circle-two {
+    width: 130px;
+    height: 130px;
+    background: #55d9ed20;
+    bottom: 15px;
+    left: 0;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #72859d;
+    border-top: 1px solid #ffffff15;
+}
+
+/* MOBILE */
+
+@media(max-width: 800px) {
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 50px 6%;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+    }
+
+    .hero-buttons,
+    .features {
+        justify-content: center;
+    }
+
+    .card-scene {
+        width: 100%;
+        max-width: 400px;
+    }
+
+    .bank-card {
+        width: 290px;
+    }
+
+    .navbar {
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+}
+/* LOGIN PAGE */
+
+.login-page {
+    min-height: 100vh;
+    background: #071426;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+}
+
+.login-box {
+    width: 100%;
+    max-width: 430px;
+    background: #10243d;
+    border: 1px solid #55d9ed50;
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 15px 50px #0008;
+    text-align: center;
+}
+
+.login-box h1 {
+    color: #55d9ed;
+    font-size: 27px;
+    margin-bottom: 30px;
+    letter-spacing: 2px;
+}
+
+.login-box h2 {
+    color: white;
+    margin-bottom: 12px;
+}
+
+.login-box p {
+    color: #9aadc2;
+    margin-bottom: 25px;
+}
+
+.login-box label {
+    display: block;
+    color: white;
+    text-align: right;
+    margin: 18px 0 9px;
+}
+
+.login-box input {
+    width: 100%;
+    padding: 14px;
+    border-radius: 8px;
+    border: 1px solid #34516e;
+    background: #071426;
+    color: white;
+    outline: none;
+}
+
+.login-box input:focus {
+    border-color: #55d9ed;
+}
+
+.login-box button {
+    width: 100%;
+    margin-top: 25px;
+    padding: 14px;
+    background: #55d9ed;
+    color: #071426;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.login-box button:hover {
+    background: #35c5dc;
+}
+
+.back-link {
+    display: inline-block;
+    margin-top: 25px;
+    color: #55d9ed;
+    text-decoration: none;
+}
+/* DASHBOARD DESIGN */
+
+.dashboard-body {
+    background: #071426;
+    color: white;
+    min-height: 100vh;
+}
+
+.dash-navbar {
+    background: #10243d;
+    padding: 22px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #55d9ed30;
+}
+
+.dash-navbar h2 {
+    color: #55d9ed;
+    letter-spacing: 2px;
+}
+
+.dash-navbar button {
+    padding: 11px 17px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    margin-right: 8px;
+}
+
+#logoutBtn {
+    background: #55d9ed;
+    color: #071426;
+}
+
+.notification-btn {
+    background: #193651;
+    color: white;
+    font-size: 18px;
+}
+
+.dashboard-container {
+    padding: 40px 7%;
+}
+
+.welcome-title {
+    margin-bottom: 35px;
+    line-height: 2;
+}
+
+.welcome-title h1 {
+    color: white;
+}
+
+.welcome-title p {
+    color: #8fa1b8;
+}
+
+.personal-account {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 30px;
+    background: #10243d;
+    padding: 30px;
+    border: 1px solid #55d9ed30;
+    border-radius: 16px;
+    margin-bottom: 25px;
+}
+
+.account-info span {
+    color: #55d9ed;
+    letter-spacing: 2px;
+}
+
+.account-info h2 {
+    margin: 15px 0;
+}
+
+.account-info h3 {
+    color: #55d9ed;
+    margin-bottom: 15px;
+}
+
+.account-info p {
+    color: #a9b8ca;
+    margin: 10px 0;
+}
+
+.dashboard-card {
+    width: 310px;
+    height: 190px;
+    padding: 22px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #14516b, #09182e);
+    border: 1px solid #55d9ed70;
+    box-shadow: 0 15px 40px #0005;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    animation: floating 4s ease-in-out infinite;
+}
+
+.card-top,
+.card-bottom {
+    display: flex;
+    justify-content: space-between;
+}
+
+.card-top strong {
+    color: #55d9ed;
+}
+
+.card-chip {
+    color: #d6bd7b;
+    font-size: 25px;
+}
+
+.dashboard-card h3 {
+    letter-spacing: 2px;
+    font-size: 15px;
+}
+
+.balance-section {
+    background: linear-gradient(120deg, #123c60, #087f9b);
+    padding: 30px;
+    border-radius: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 30px 0;
+}
+
+.balance-section p {
+    color: #d7eaf1;
+}
+
+.balance-section h1 {
+    font-size: 35px;
+    margin: 12px 0;
+}
+
+.balance-section span {
+    font-size: 13px;
+}
+
+.balance-icon {
+    font-size: 55px;
+    color: #d6bd7b;
+}
+
+.services-title {
+    margin: 35px 0 20px;
+}
+
+.dashboard-services {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.dash-service {
+    text-decoration: none;
+    background: #10243d;
+    border: 1px solid #ffffff12;
+    border-radius: 13px;
+    padding: 25px 15px;
+    color: white;
+    transition: 0.3s;
+}
+
+.dash-service:hover {
+    transform: translateY(-6px);
+    border-color: #55d9ed;
+    box-shadow: 0 10px 25px #0005;
+}
+
+.dash-service span {
+    font-size: 30px;
+    color: #55d9ed;
+}
+
+.dash-service h3 {
+    margin: 15px 0 8px;
+    font-size: 16px;
+}
+
+.dash-service p {
+    color: #8fa1b8;
+    font-size: 13px;
+}
+
+@media(max-width: 850px) {
+    .dashboard-services {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .personal-account {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+@media(max-width: 480px) {
+    .dashboard-container {
+        padding: 25px 15px;
+    }
+
+    .dashboard-card {
+        width: 100%;
+    }
+
+    .balance-section h1 {
+        font-size: 25px;
+    }
+}
+.notification-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+#clearNotificationsBtn {
+    background: #ff5b70;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+#clearNotificationsBtn:hover {
+    opacity: 0.85;
+}

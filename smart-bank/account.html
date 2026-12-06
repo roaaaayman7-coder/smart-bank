@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Bank | الحساب الشخصي</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .account-layout {
+            display: flex;
+            gap: 25px;
+            align-items: stretch;
+            margin-top: 30px;
+        }
+
+        .account-layout > section {
+            flex: 1;
+            min-width: 0;
+            animation: accountFloat 3s ease-in-out infinite;
+        }
+
+        .account-layout > section:nth-child(2) {
+            animation-delay: 0.5s;
+        }
+
+        .account-layout section {
+            padding: 25px;
+            border-radius: 15px;
+            background: #10243d;
+            border: 1px solid rgba(106, 228, 255, 0.2);
+        }
+
+        .account-details p {
+            margin: 15px 0;
+        }
+
+        .account-balance {
+            margin-top: 30px;
+            animation: accountFloat 3s ease-in-out infinite;
+        }
+
+        @keyframes accountFloat {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-8px);
+            }
+        }
+
+        @media (max-width: 700px) {
+            .account-layout {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body class="dashboard-body">
+
+    <header class="dash-navbar">
+        <h2>✦ SMART BANK</h2>
+        <a href="dashboard.html" class="back-link">العودة للوحة التحكم</a>
+    </header>
+
+    <main class="dashboard-container">
+
+        <h1>الحساب الشخصي</h1>
+        <p>إدارة وعرض بيانات حسابك الشخصي.</p>
+
+        <div class="account-layout">
+
+            <section>
+                <h2>معلومات الحساب</h2>
+
+                <div class="account-details">
+                    <p><strong>الاسم:</strong> Admin User</p>
+                    <p><strong>اسم المستخدم:</strong> admin</p>
+                    <p><strong>رقم الحساب:</strong> SB-2026-001</p>
+                    <p><strong>نوع الحساب:</strong> Smart Personal Account</p>
+                    <p><strong>حالة الحساب:</strong> نشط</p>
+                    <p><strong>العملة:</strong> الجنيه المصري</p>
+                </div>
+            </section>
+
+            <section>
+                <h2>خدمات الحساب</h2>
+                <p>هذه الصفحة تعرض بيانات الحساب التجريبي للمشروع.</p>
+            </section>
+
+        </div>
+
+        <section class="dashboard-card account-balance">
+            <h2>رصيد الحساب</h2>
+
+            <div class="balance-section">
+                <h1 id="accountBalance">0 جنيه</h1>
+                <p>الرصيد التجريبي المتاح</p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Smart Bank © 2026 | مشروع تعليمي تجريبي</p>
+    </footer>
+
+    <script src="js/app.js"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            let balance = Number(localStorage.getItem("smartBankBalance"));
+
+            if (!Number.isFinite(balance) || balance < 0) {
+                balance = 10000;
+                localStorage.setItem("smartBankBalance", balance);
+            }
+
+            document.getElementById("accountBalance").textContent =
+                balance.toLocaleString("en-US") + " جنيه مصري";
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المكافآت والجوائز | Smart Bank</title>
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .rewards-container {
+            width: 90%;
+            max-width: 1150px;
+            margin: 50px auto;
+            color: white;
+        }
+
+        .rewards-container h1 {
+            color: #6AE4FF;
+            margin-bottom: 20px;
+        }
+
+        .rewards-intro {
+            color: #cbd5e1;
+            line-height: 2;
+            margin-bottom: 40px;
+        }
+
+        .points-card {
+            background: linear-gradient(135deg, #142944, #263b60);
+            border: 1px solid #6AE4FF;
+            border-radius: 20px;
+            padding: 35px;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .points-card h2 {
+            color: #6AE4FF;
+            margin-bottom: 15px;
+        }
+
+        .points-number {
+            font-size: 42px;
+            color: #f5c96b;
+            font-weight: bold;
+        }
+
+        .rewards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .reward-card {
+            background: #142944;
+            border: 1px solid #294563;
+            border-radius: 18px;
+            padding: 30px;
+            line-height: 2;
+        }
+
+        .reward-card h2 {
+            color: #6AE4FF;
+            margin-bottom: 15px;
+        }
+
+        .reward-card p {
+            color: #d5dfeb;
+            margin-bottom: 18px;
+        }
+
+        .reward-points {
+            color: #f5c96b;
+            font-weight: bold;
+        }
+
+        .reward-card button {
+            background: #6AE4FF;
+            color: #0a1a2f;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 9px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .reward-card button:hover {
+            background: #8beaff;
+        }
+
+        #rewardsMessage {
+            margin-top: 25px;
+            line-height: 2;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 35px;
+            color: #6AE4FF;
+            text-decoration: none;
+        }
+
+        .rewards-note {
+            color: #9aadc2;
+            margin-top: 25px;
+            line-height: 2;
+        }
+
+        @media (max-width: 600px) {
+            .rewards-container {
+                width: 92%;
+                margin: 30px auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="rewards-container">
+
+        <h1>المكافآت والجوائز</h1>
+
+        <p class="rewards-intro">
+            اكتشف نظام المكافآت التجريبي وتابع نقاطك.
+            يمكنك استبدال النقاط بمكافآت افتراضية داخل الموقع.
+        </p>
+
+        <section class="points-card">
+            <h2>رصيد النقاط الحالي</h2>
+            <div class="points-number" id="rewardPoints">1000</div>
+            <p>نقطة</p>
+        </section>
+
+        <h2 style="color:#6AE4FF; margin-bottom:25px;">
+            المكافآت المتاحة
+        </h2>
+
+        <section class="rewards-grid">
+
+            <div class="reward-card">
+                <h2>قسيمة شراء تجريبية</h2>
+                <p>قسيمة افتراضية لاستخدامها داخل نموذج المشروع.</p>
+                <p class="reward-points">200 نقطة</p>
+                <button class="redeemBtn" data-points="200">
+                    استبدال النقاط
+                </button>
+            </div>
+
+            <div class="reward-card">
+                <h2>مكافأة خاصة</h2>
+                <p>مكافأة افتراضية ضمن برنامج الولاء.</p>
+                <p class="reward-points">350 نقطة</p>
+                <button class="redeemBtn" data-points="350">
+                    استبدال النقاط
+                </button>
+            </div>
+
+            <div class="reward-card">
+                <h2>هدية مميزة</h2>
+                <p>هدية رمزية تجريبية لأعضاء البرنامج.</p>
+                <p class="reward-points">500 نقطة</p>
+                <button class="redeemBtn" data-points="500">
+                    استبدال النقاط
+                </button>
+            </div>
+
+        </section>
+
+        <p id="rewardsMessage"></p>
+
+        <a href="dashboard.html" class="back-link">
+            العودة إلى لوحة التحكم
+        </a>
+
+        <p class="rewards-note">
+            ملاحظة: النقاط والمكافآت افتراضية لأغراض المشروع التعليمي فقط.
+        </p>
+
+    </main>
+
+    <script src="js/app.js"></script>
+
+</body>
+</html>
